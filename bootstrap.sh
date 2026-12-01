@@ -13,7 +13,7 @@ fi
 
 # Clone or update repository
 if [[ ! -d "$target" ]]; then
-    git clone "$repo" "$target"
+    git clone --depth 1 "$repo" "$target"
 else
     git -C "$target" pull --ff-only
 fi
