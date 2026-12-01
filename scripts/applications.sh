@@ -2,17 +2,21 @@
 
 set -euo pipefail
 
-# Native applications
+# CachyOS - Personal Application Installer
+# Installs selected applications from native repositories.
+
 packages=(
+    waterfox-bin
     steam
-    flatpak
+    discord
+    heroic-games-launcher
+    prismlauncher
+    gimp
+    proton-pass
 )
 
-sudo pacman -S --needed "${packages[@]}"
+echo "Installing applications..."
 
-# Configure Flathub
-flatpak remote-add --user --if-not-exists \
-    flathub https://flathub.org/repo/flathub.flatpakrepo
+sudo pacman -Syu --needed "${packages[@]}"
 
-# Install Waterfox
-flatpak install --user -y flathub net.waterfox.waterfox
+echo "All applications installed successfully."
