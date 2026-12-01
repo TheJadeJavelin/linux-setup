@@ -2,22 +2,23 @@
 
 set -euo pipefail
 
-# Midnight Titanium - CachyOS Setup
-
 cd "$(dirname "${BASH_SOURCE[0]}")"
 
-# Ensure we are running CachyOS
+# Verify operating system
 source /etc/os-release
 
-if [[ "$ID" != "cachyos" ]]; then
-    echo "This installer is designed for CachyOS."
+if [[ "${ID:-}" != "cachyos" ]]; then
+    echo "This installer requires CachyOS."
     exit 1
 fi
 
-echo "Updating system..."
-sudo pacman -Syu
+echo "=============================="
+echo "   CachyOS - Personal Setup"
+echo "=============================="
 
-echo "Installing applications..."
+# Install applications
 bash scripts/applications.sh
 
-echo "Installation complete!"
+echo "=============================="
+echo "   Installation complete!"
+echo "=============================="
